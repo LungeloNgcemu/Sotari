@@ -1,0 +1,248 @@
+.intro {
+  max-width: 680px;
+  margin-bottom: 56px;
+}
+
+.filmList {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 6vw, 80px);
+}
+
+.film {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+
+.reverse .poster {
+  order: 2;
+}
+
+.poster {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  box-shadow: 0 18px 50px rgba(42, 23, 80, 0.32);
+}
+
+/* Soft brand glow that intensifies on hover */
+.posterGlow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(to top, rgba(42, 23, 80, 0.6) 0%, transparent 45%);
+  transition: opacity var(--transition);
+}
+
+.poster:hover .posterGlow {
+  opacity: 0.6;
+}
+
+.posterPlay {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(192, 21, 42, 0.92);
+  color: var(--white);
+  box-shadow: 0 8px 24px rgba(192, 21, 42, 0.45);
+  transition: transform var(--transition), background var(--transition);
+}
+
+.poster:hover .posterPlay {
+  transform: translate(-50%, -50%) scale(1.12);
+  background: var(--red);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(192, 21, 42, 0.1);
+  color: var(--red);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border-radius: 999px;
+  margin-bottom: 20px;
+}
+
+.filmTitle {
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  font-style: italic;
+  margin-bottom: 18px;
+}
+
+.filmText {
+  color: var(--ink-soft);
+  font-size: 1.08rem;
+  line-height: 1.75;
+  margin-bottom: 28px;
+}
+
+.filmMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.filmMeta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: var(--purple);
+  font-size: 0.95rem;
+}
+
+.filmMeta svg {
+  color: var(--red);
+}
+
+/* ---------- Why band ---------- */
+.whyBand {
+  background: var(--grey-light);
+}
+
+.whyHead {
+  text-align: center;
+  margin-bottom: 52px;
+}
+
+.whyGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+.whyCard {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 40px 32px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.whyCard:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+
+.whyCard h3 {
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+}
+
+.whyCard p {
+  color: var(--ink-soft);
+  font-size: 0.97rem;
+  line-height: 1.65;
+}
+
+.whyIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 66px;
+  height: 66px;
+  border-radius: 18px;
+  background: var(--grad-purple);
+  color: var(--white);
+  margin: 0 auto 22px;
+}
+
+/* ---------- Behind the scenes ---------- */
+.btsHead {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 48px;
+}
+
+.btsHead .lead {
+  margin-inline: auto;
+}
+
+.btsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.btsTile {
+  aspect-ratio: 4 / 3;
+}
+
+@media (max-width: 760px) {
+  .btsGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .btsTile:first-child {
+    grid-column: span 2;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 460px) {
+  .btsGrid {
+    grid-template-columns: 1fr;
+  }
+  .btsTile:first-child {
+    grid-column: auto;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* ---------- CTA ---------- */
+.cta {
+  background: var(--purple-dark);
+  color: var(--white);
+  text-align: center;
+}
+
+.ctaInner {
+  padding-block: clamp(60px, 8vw, 96px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ctaTitle {
+  color: var(--white);
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  margin-bottom: 16px;
+  max-width: 20ch;
+}
+
+.ctaText {
+  color: rgba(255, 255, 255, 0.84);
+  max-width: 54ch;
+  margin-bottom: 30px;
+  font-size: 1.08rem;
+}
+
+@media (max-width: 820px) {
+  .film {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .reverse .poster {
+    order: 0;
+  }
+  .poster {
+    aspect-ratio: 16 / 10;
+  }
+  .whyGrid {
+    grid-template-columns: 1fr;
+  }
+}

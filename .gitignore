@@ -1,0 +1,35 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dependencies
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Build artifacts
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
+
+# Original source photos — already curated into public/gallery & public/founder.
+# Kept out of the repo to avoid duplicating ~280MB of images.
+/Highlights/
+/es/
+/lm/
+/logo.png
+/WhatsApp Image*.jpeg
+.ignore

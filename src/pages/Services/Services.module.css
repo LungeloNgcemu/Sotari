@@ -1,0 +1,213 @@
+.serviceList {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(48px, 7vw, 96px);
+}
+
+.serviceRow {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: clamp(36px, 5vw, 72px);
+}
+
+.serviceImage {
+  aspect-ratio: 4 / 3;
+}
+
+/* Alternate the image to the right on odd rows */
+.reverse .serviceImage {
+  order: 2;
+}
+
+.serviceContent {
+  position: relative;
+}
+
+.serviceIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: var(--grad-purple);
+  color: var(--white);
+  margin-bottom: 20px;
+}
+
+.serviceNum {
+  position: absolute;
+  top: -6px;
+  right: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(3rem, 6vw, 4.6rem);
+  font-weight: 800;
+  color: var(--grey-mid);
+  line-height: 1;
+  z-index: -1;
+}
+
+.serviceTitle {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin-bottom: 14px;
+}
+
+.serviceText {
+  color: var(--ink-soft);
+  font-size: 1.08rem;
+  line-height: 1.75;
+  max-width: 56ch;
+}
+
+/* ---------- Process ---------- */
+.processBand {
+  background: var(--grey-light);
+}
+
+.processHead {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 52px;
+}
+
+.processHead .lead {
+  margin-inline: auto;
+}
+
+.processGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.processCard {
+  position: relative;
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 36px 28px;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.processCard:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+
+.processStep {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 2.6rem;
+  font-weight: 800;
+  background: var(--grad-purple);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 16px;
+}
+
+.processTitle {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+.processText {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+
+/* ---------- Impact ---------- */
+.impact {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: clamp(36px, 5vw, 70px);
+  align-items: center;
+}
+
+.impactBody {
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  margin-bottom: 28px;
+}
+
+.impactList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.impactList li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.impactList svg {
+  color: var(--red);
+  flex-shrink: 0;
+}
+
+.impactCard {
+  background: var(--grad-purple);
+  color: var(--white);
+  border-radius: var(--radius);
+  padding: clamp(40px, 5vw, 56px);
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+
+.impactCard p {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.98rem;
+}
+
+.impactStat {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: clamp(3rem, 6vw, 4.2rem);
+  font-weight: 800;
+  color: #ff9aa6;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.impactDivider {
+  display: block;
+  width: 60px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.24);
+  margin: 30px auto;
+}
+
+@media (max-width: 860px) {
+  .serviceRow {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .reverse .serviceImage {
+    order: 0;
+  }
+  .serviceImage {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 900px) {
+  .processGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .impact {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .processGrid {
+    grid-template-columns: 1fr;
+  }
+}

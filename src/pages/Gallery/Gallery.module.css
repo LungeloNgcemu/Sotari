@@ -1,0 +1,190 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 48px;
+}
+
+.filter {
+  padding: 11px 24px;
+  border: 2px solid var(--grey-mid);
+  background: var(--white);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+  transition: all var(--transition);
+}
+
+.filter:hover {
+  border-color: var(--purple);
+  color: var(--purple);
+}
+
+.filterActive {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: var(--white);
+}
+
+/* ---------- Masonry-style grid ---------- */
+.grid {
+  columns: 4 240px;
+  column-gap: 16px;
+}
+
+.tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: var(--grey-light);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-bottom: 16px;
+  break-inside: avoid;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+
+.tile img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tileOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(61, 34, 112, 0.55) 0%,
+    transparent 50%
+  );
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.tile:hover img {
+  transform: scale(1.08);
+}
+
+.tile:hover .tileOverlay {
+  opacity: 1;
+}
+
+/* ---------- Lightbox ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(20, 14, 32, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: fade 0.25s ease;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.lbImage {
+  max-width: min(92vw, 1100px);
+  max-height: 86vh;
+  width: auto;
+  height: auto;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  object-fit: contain;
+}
+
+.lbClose {
+  position: absolute;
+  top: 20px;
+  right: 28px;
+  width: 52px;
+  height: 52px;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  font-size: 2rem;
+  line-height: 1;
+  border-radius: 50%;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.lbClose:hover {
+  background: var(--red);
+  transform: rotate(90deg);
+}
+
+.lbNav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 56px;
+  height: 56px;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  font-size: 2.4rem;
+  line-height: 1;
+  border-radius: 50%;
+  transition: background var(--transition);
+}
+
+.lbNav:hover {
+  background: var(--red);
+}
+
+.lbPrev {
+  left: 24px;
+}
+
+.lbNext {
+  right: 24px;
+}
+
+.lbCount {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 600;
+  font-size: 0.92rem;
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 768px) {
+  .grid {
+    columns: 2 160px;
+  }
+  .lbNav {
+    width: 46px;
+    height: 46px;
+    font-size: 2rem;
+  }
+  .lbPrev {
+    left: 10px;
+  }
+  .lbNext {
+    right: 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .grid {
+    columns: 1;
+  }
+}
