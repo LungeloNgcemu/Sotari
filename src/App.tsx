@@ -3,6 +3,7 @@ import Navbar from './components/Navbar/Navbar'
 import Footer from './components/Footer/Footer'
 import ScrollToTop from './components/ScrollToTop'
 import { useScrollReveal } from './hooks/useScrollReveal'
+import { useImageLoad } from './hooks/useImageLoad'
 
 import Home from './pages/Home/Home'
 import About from './pages/About/About'
@@ -13,6 +14,7 @@ import Contact from './pages/Contact/Contact'
 
 export default function App() {
   useScrollReveal()
+  useImageLoad()
 
   return (
     <>

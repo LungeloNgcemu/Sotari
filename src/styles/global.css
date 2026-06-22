@@ -260,6 +260,69 @@ h4 {
   box-shadow: 0 6px 20px rgba(192, 21, 42, 0.3);
 }
 
+/* ============================================================
+   Graceful image loading (driven by useImageLoad)
+   ============================================================ */
+.img-loading {
+  opacity: 0;
+}
+
+.img-loaded {
+  animation: imgFade 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes imgFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Soft placeholder shown beneath an image while it loads */
+[data-img-skeleton] {
+  background-image: linear-gradient(135deg, #ece9f1 0%, #f6f5fa 100%);
+}
+
+/* Tidy fallback if an image fails to load */
+[data-img-failed] {
+  position: relative;
+  background: #ece9f1;
+  min-height: 60px;
+}
+
+[data-img-failed]::after {
+  content: 'Image unavailable';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+  background: repeating-linear-gradient(
+    45deg,
+    #ece9f1,
+    #ece9f1 10px,
+    #e6e2ee 10px,
+    #e6e2ee 20px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .img-loading {
+    opacity: 1;
+  }
+  .img-loaded {
+    animation: none;
+  }
+}
+
 /* ---------- Entrance animation ---------- */
 @keyframes riseIn {
   from {
