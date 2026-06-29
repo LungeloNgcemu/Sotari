@@ -31,6 +31,7 @@ export const NAV_LINKS = [
   { label: 'About Us', to: '/about' },
   { label: 'Our Services', to: '/services' },
   { label: 'Films & Productions', to: '/films' },
+  { label: 'Events', to: '/events' },
   { label: 'Gallery', to: '/gallery' },
   { label: 'Contact Us', to: '/contact' },
 ]

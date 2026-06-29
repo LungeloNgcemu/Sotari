@@ -340,6 +340,26 @@
   font-size: 0.88rem;
 }
 
+.adminLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+  padding: 5px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  transition: color var(--transition), border-color var(--transition),
+    background var(--transition);
+}
+
+.adminLink:hover {
+  color: var(--white);
+  border-color: transparent;
+  background: var(--red);
+}
+
 .credit {
   color: rgba(255, 255, 255, 0.58);
   font-style: italic;

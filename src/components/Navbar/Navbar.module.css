@@ -233,17 +233,27 @@
   background: var(--white);
   box-shadow: -20px 0 60px rgba(29, 23, 38, 0.18);
   padding: 22px 20px 32px;
-  display: flex;
+  /* Removed from layout when closed so the off-canvas panel can't create
+     horizontal scroll on the page. Shown + slid in only when open. */
+  display: none;
   flex-direction: column;
   gap: 6px;
-  transform: translateX(100%);
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   z-index: 999;
   overflow-y: auto;
 }
 
 .mobileOpen {
-  transform: translateX(0);
+  display: flex;
+  animation: drawerSlideIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes drawerSlideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
 }
 
 .mobileHeading {

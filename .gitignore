@@ -20,6 +20,11 @@ dist-ssr
 *.sln
 *.sw?
 
+# Env — .env holds ONLY public, RLS-protected keys (Supabase URL + anon key),
+# committed so the Render build reads them. NEVER put a service_role/secret key here.
+.env.local
+.env.*.local
+
 # Build artifacts
 *.tsbuildinfo
 vite.config.js

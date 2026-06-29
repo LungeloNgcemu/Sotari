@@ -1,0 +1,127 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(20, 14, 32, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  animation: overlayIn 0.2s ease;
+}
+
+@keyframes overlayIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: 0 30px 70px rgba(20, 14, 32, 0.4);
+  padding: 36px 32px 28px;
+  text-align: center;
+  animation: cardIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: rgba(61, 34, 112, 0.1);
+  color: var(--purple);
+  margin-bottom: 20px;
+}
+
+.danger {
+  background: rgba(192, 21, 42, 0.1);
+  color: var(--red);
+}
+
+.title {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.message {
+  color: var(--ink-soft);
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+}
+
+.actions button {
+  flex: 1;
+  padding: 13px 20px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 2px solid transparent;
+  transition: transform var(--transition), background var(--transition),
+    border-color var(--transition), color var(--transition);
+}
+
+.cancel {
+  background: var(--grey-light);
+  border-color: var(--grey-mid);
+  color: var(--ink-soft);
+}
+
+.cancel:hover {
+  background: var(--grey-mid);
+  color: var(--ink);
+}
+
+.confirm {
+  background: var(--purple);
+  color: var(--white);
+}
+
+.confirm:hover {
+  background: var(--purple-dark);
+  transform: translateY(-2px);
+}
+
+.confirmDanger {
+  background: var(--red);
+  box-shadow: 0 8px 20px rgba(192, 21, 42, 0.3);
+}
+
+.confirmDanger:hover {
+  background: var(--red-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(192, 21, 42, 0.4);
+}
+
+@media (max-width: 420px) {
+  .actions {
+    flex-direction: column-reverse;
+  }
+}

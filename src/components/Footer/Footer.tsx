@@ -139,6 +139,9 @@ export default function Footer() {
           <p>
             © {year} {SITE.name}. All rights reserved.
           </p>
+          <Link to="/admin" className={styles.adminLink}>
+            <Icon name="briefcase" size={14} /> Admin
+          </Link>
           <p className={styles.credit}>Empowering Africa's youth through the arts.</p>
           <button className={styles.toTop} onClick={scrollTop} aria-label="Back to top">
             <Icon name="arrow" size={16} className={styles.toTopIcon} />

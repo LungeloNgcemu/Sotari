@@ -159,6 +159,13 @@ export default function Icon({ name, size = 24, className }: IconProps) {
           <circle cx="12" cy="12" r="3.2" />
         </svg>
       )
+    case 'calendar':
+      return (
+        <svg {...common}>
+          <rect x="3" y="4" width="18" height="18" rx="2" />
+          <path d="M16 2v4M8 2v4M3 10h18" />
+        </svg>
+      )
     case 'expand':
       return (
         <svg {...common}>
@@ -172,6 +179,19 @@ export default function Icon({ name, size = 24, className }: IconProps) {
           <path d="M3 17V5a2 2 0 0 1 2-2h12" />
           <path d="M7 15l3-3 3 2.5 3-3.5 5 5" />
           <circle cx="11.5" cy="11" r="1.2" fill="currentColor" stroke="none" />
+        </svg>
+      )
+    case 'trash':
+      return (
+        <svg {...common}>
+          <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6" />
+        </svg>
+      )
+    case 'alert':
+      return (
+        <svg {...common}>
+          <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h16.9a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
+          <path d="M12 9v4M12 17h.01" />
         </svg>
       )
     default:
