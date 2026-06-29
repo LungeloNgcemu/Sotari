@@ -2,17 +2,46 @@ import { useState } from 'react'
 import type { CSSProperties, FormEvent } from 'react'
 import HeroSection from '../../components/HeroSection/HeroSection'
 import Icon from '../../components/Icon'
-import { SITE, SOCIALS } from '../../data/site'
+import { SITE, SOCIALS, CONTACT_FORM_ACCESS_KEY } from '../../data/site'
 import { HERO, CONTACT } from '../../data/images'
 import styles from './Contact.module.css'
 
-export default function Contact() {
-  const [sent, setSent] = useState(false)
+type Status = 'idle' | 'sending' | 'sent' | 'error'
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+export default function Contact() {
+  const [status, setStatus] = useState<Status>('idle')
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    // No backend yet — show a friendly confirmation. Wire up to a service later.
-    setSent(true)
+    const form = e.currentTarget
+    const data = Object.fromEntries(new FormData(form))
+
+    setStatus('sending')
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: CONTACT_FORM_ACCESS_KEY,
+          from_name: 'Sotari Foundation Website',
+          ...data,
+          // Email subject line shown to the recipient
+          subject: `New website enquiry: ${data.subject || 'Contact form'}`,
+        }),
+      })
+      const result = await res.json()
+      if (result.success) {
+        setStatus('sent')
+        form.reset()
+      } else {
+        setStatus('error')
+      }
+    } catch {
+      setStatus('error')
+    }
   }
 
   return (
@@ -94,22 +123,36 @@ export default function Contact() {
             className={`reveal-up ${styles.formWrap}`}
             style={{ '--reveal-delay': '0.12s' } as CSSProperties}
           >
-            {sent ? (
+            {status === 'sent' ? (
               <div className={styles.success}>
                 <span className={styles.successIcon}>
                   <Icon name="check" size={36} />
                 </span>
                 <h3>Thank you!</h3>
                 <p>
-                  Your message has been received. We'll be in touch as soon as possible.
+                  Your message has been sent to our team. We'll be in touch as soon as
+                  possible.
                 </p>
-                <button className="btn btn-outline" onClick={() => setSent(false)}>
+                <button
+                  className="btn btn-outline"
+                  onClick={() => setStatus('idle')}
+                >
                   Send another message
                 </button>
               </div>
             ) : (
               <form className={styles.form} onSubmit={handleSubmit}>
                 <h3 className={styles.formTitle}>Send us a message</h3>
+
+                {/* Honeypot — hidden from people, catches bots */}
+                <input
+                  type="checkbox"
+                  name="botcheck"
+                  className={styles.honeypot}
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+
                 <div className={styles.row}>
                   <label className={styles.field}>
                     <span>Full Name</span>
@@ -143,8 +186,26 @@ export default function Contact() {
                     required
                   />
                 </label>
-                <button type="submit" className="btn btn-primary">
-                  Send Message <Icon name="arrow" size={18} />
+
+                {status === 'error' && (
+                  <p className={styles.formError}>
+                    Sorry, your message couldn't be sent. Please try again, or email us
+                    directly at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  disabled={status === 'sending'}
+                >
+                  {status === 'sending' ? (
+                    'Sending…'
+                  ) : (
+                    <>
+                      Send Message <Icon name="arrow" size={18} />
+                    </>
+                  )}
                 </button>
               </form>
             )}

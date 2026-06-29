@@ -7,10 +7,24 @@ export const SITE = {
   tagline: "Empowering Africa's Youth Through the Arts",
   founded: 2024,
   founder: 'Mbali Kubheka',
-  email: 'info@sotarifoundation.org',
-  phone: '+27 (0) 00 000 0000',
-  location: 'KwaZulu-Natal, South Africa',
+  email: 'info@kubhekalaw.co.za',
+  phone: '083 288 2194',
+  location: 'Nkandla, KwaZulu-Natal',
 }
+
+/**
+ * Web3Forms access key — powers the Contact form's email delivery.
+ *
+ * SETUP (one-time, ~30 seconds, no account needed):
+ *   1. Go to https://web3forms.com
+ *   2. Enter the destination email: info@kubhekalaw.co.za
+ *   3. Check that inbox and copy the "Access Key" they email you
+ *   4. Paste it below in place of the placeholder (or set VITE_WEB3FORMS_KEY)
+ *
+ * Submissions are then emailed to info@kubhekalaw.co.za. Free up to 250/month.
+ */
+export const CONTACT_FORM_ACCESS_KEY =
+  import.meta.env.VITE_WEB3FORMS_KEY || 'e2181b46-dfb4-4fb0-9e0e-dc5e64d50608'
 
 export const NAV_LINKS = [
   { label: 'Home', to: '/' },
