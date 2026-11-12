@@ -1,4 +1,5 @@
 import { supabase } from './supabase'
+import { compressImage } from './compressImage'
 import type { EventItem, EventMedia, Comment } from './types'
 
 const BUCKET = 'event-images'
@@ -162,8 +163,18 @@ export async function uploadEventImage(
 ): Promise<EventMedia> {
   if (!supabase) throw new Error('Supabase not configured')
 
-  const ext = file.name.split('.').pop() || 'jpg'
-  const safe = file.name
+  // Shrink + re-encode in the browser before uploading, to keep storage small.
+  const toUpload = await compressImage(file)
+  if (toUpload !== file) {
+    const kb = (n: number) => `${Math.round(n / 1024)}KB`
+    console.info(
+      `[compress] ${file.name}: ${kb(file.size)} → ${kb(toUpload.size)} ` +
+        `(${Math.round((1 - toUpload.size / file.size) * 100)}% smaller)`,
+    )
+  }
+
+  const ext = (toUpload.name.split('.').pop() || 'jpg').toLowerCase()
+  const safe = toUpload.name
     .replace(/\.[^.]+$/, '')
     .replace(/[^a-z0-9-_]/gi, '-')
     .slice(0, 40)
@@ -171,7 +182,11 @@ export async function uploadEventImage(
 
   const { error: upErr } = await supabase.storage
     .from(BUCKET)
-    .upload(path, file, { cacheControl: '3600', upsert: false })
+    .upload(path, toUpload, {
+      cacheControl: '3600',
+      upsert: false,
+      contentType: toUpload.type,
+    })
   if (upErr) throw upErr
 
   const { data: pub } = supabase.storage.from(BUCKET).getPublicUrl(path)
